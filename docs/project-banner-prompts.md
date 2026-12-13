@@ -2,11 +2,11 @@
 
 Generated with the built-in image_gen tool. These are portfolio concept illustrations, not application screenshots.
 
-## OnlineBookSalesPage
+## OnlineBookSalesPage (archived)
 
-Saved original: `public/assets/project-online-book-sales-page.png`
+The original banner is in `docs/artwork/project-online-book-sales-page.png`.
 
-Responsive variants: `public/assets/project-online-book-sales-page-720.webp` and `public/assets/project-online-book-sales-page-1440.webp`.
+The archived variants are `docs/artwork/project-online-book-sales-page-720.webp` and `docs/artwork/project-online-book-sales-page-1440.webp`.
 
 ### Final prompt
 

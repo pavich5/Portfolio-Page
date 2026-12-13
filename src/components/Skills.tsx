@@ -15,7 +15,7 @@ export function Skills() {
           </article>
         ))}
       </div>
-      <div className="stats-strip">{[{ value: '3.5+', label: 'Years of experience' }, { value: '5+', label: 'Projects completed' }, { value: '10+', label: 'Technologies' }, { value: '2', label: 'Companies' }].map((stat) => <div key={stat.label}><strong>{stat.value}</strong><span>{stat.label}</span></div>)}</div>
+      <div className="stats-strip">{[{ value: '4+', label: 'Years of experience' }, { value: '5+', label: 'Projects completed' }, { value: '10+', label: 'Technologies' }, { value: '2', label: 'Companies' }].map((stat) => <div key={stat.label}><strong>{stat.value}</strong><span>{stat.label}</span></div>)}</div>
     </section>
   );
 }

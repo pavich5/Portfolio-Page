@@ -1,30 +1,10 @@
 import { ExternalLink, Github, Instagram, Smartphone, Code2, Server, Database, Wrench } from 'lucide-react';
 
-
-export const projects = [
-  {
-    title: 'The World Behind Your Eyes',
-    subtitle: 'eBook Storefront',
-    description:
-      'A Next.js storefront I built for The World Behind Your Eyes by Adrian Valcair. It includes online payments through Creem, Google sign-in through Clerk, a chapter preview, and a personal purchase library. Purchased PDFs have protected reading and download access verified on the server. The source repository is private.',
-    image: '/assets/project-online-book-sales-page.png',
-    features: [
-      'Responsive literary storefront and chapter preview',
-      'Online payments through Creem with guest and account checkout',
-      'Google sign-in through Clerk and a personal purchase library',
-      'Server-verified PDF reading and downloads',
-      'Purchase confirmation emails'
-    ],
-    links: [
-      {
-        label: 'Live Site',
-        icon: ExternalLink,
-        url: 'https://worldbehindyoureyes.com/'
-      }
-    ],
-  },
+export const personalProjects = [
   {
     title: 'CreateShorts',
+    category: 'AI',
+    summary: 'AI decides where to cut long videos into short clips. Refine the results with captions, hooks, and framing. Download from GitHub and run locally.',
     subtitle: 'Local AI Video Clipping Studio',
     description:
       'CreateShorts is a locally installed video-clipping workspace I built with a React dashboard and Python processing backend. Users can upload footage or paste a video link, and AI decides where to cut it into short clips. The clips can then be edited and exported for Shorts, Reels, and TikTok. The source and Docker setup instructions are available on GitHub.',
@@ -47,6 +27,8 @@ export const projects = [
   },
   {
     title: 'Smart Termin',
+    category: 'Web & SaaS',
+    summary: 'Less admin. More appointments. A complete booking platform for beauty professionals.',
     subtitle: 'SaaS Booking Platform',
     description:
       'Smart Termin is a personal SaaS booking platform I built for beauty professionals. I focused on the React frontend and MySQL database, creating workflows for appointment scheduling, client management, portfolios, reviews, and business analytics.',
@@ -78,6 +60,8 @@ export const projects = [
   },
   {
     title: 'Moj Prevoz',
+    category: 'Mobile',
+    summary: 'A North Macedonian ride-sharing app released on the App Store and Google Play, then removed for business reasons.',
     subtitle: 'Mobile Application',
     description:
       'Moj Prevoz is a React Native ride-sharing app I built for drivers and travelers in North Macedonia. I focused on the frontend and database, including ride publishing and search, live messaging, and location sharing, and supported deployment of its C# backend on Azure. The app was released on the Apple App Store and Google Play before being taken down for business reasons.',
@@ -109,6 +93,8 @@ export const projects = [
   },
   {
     title: 'Globetrotter',
+    category: 'Web & SaaS',
+    summary: 'A full-stack travel platform with curated trips, Clerk authentication, and secure Stripe payments.',
     subtitle: 'Travel Agency Platform',
     description:
       'Globetrotter is a personal full-stack travel booking platform for discovering seasonal destinations, comparing vacation packages, reading travel stories, and completing bookings. I integrated Clerk for user authentication, Stripe for payments, an AI travel assistant, and email confirmations for the booking flow.',
@@ -135,6 +121,8 @@ export const projects = [
   },
   {
     title: 'AP Motorworks',
+    category: 'Web & SaaS',
+    summary: 'Explore, compare, and configure a Porsche 911. Save your build, share it, and make it yours.',
     subtitle: 'Porsche 911 Showroom & Configurator',
     description:
       'AP Motorworks is a personal frontend design study built with React 19, TypeScript, Vite, React Router, and Motion. I created a Porsche 911 concept showroom with model pages, side-by-side comparisons, and an interactive Carrera GTS configurator whose builds can be saved locally, shared by URL, and exported as high-resolution PNG cards. It uses illustrative pricing and is not affiliated with or endorsed by Porsche.',
@@ -155,6 +143,8 @@ export const projects = [
   },
   {
     title: 'GitHub',
+    category: 'Open source',
+    summary: 'More of what I’m building: open-source projects, experiments, and code worth sharing.',
     subtitle: 'More Projects',
     description:
       'Explore my GitHub profile for additional projects, experiments, learning work, and code samples beyond the featured projects on this page.',
@@ -174,6 +164,70 @@ export const projects = [
   }
 ];
 
+export const workProjects = [
+  {
+    title: 'Quarzo Life',
+    category: 'Web & SaaS',
+    summary: 'At Ludotech, I worked on insurance claims, premium payments, and the protection of bank details for French policyholders.',
+    subtitle: 'Life Insurance Platform (Team Contributor)',
+    description:
+      'At Ludotech, I contribute to Quarzo Life, a digital life-insurance infrastructure platform for the French market. My work includes death-settlement flows for insured individuals and beneficiary clauses, broker authorization and policy eligibility checks, and scheduling one-off and recurring premium contributions. I have also implemented AES-256-GCM encryption with Vault-managed keys and HMAC-SHA-256 hashing for secure IBAN matching and GDPR-focused data protection.',
+    image: '/assets/project-quarzo-life.png',
+    features: [
+      'Death-settlement and beneficiary-clause workflows',
+      'Broker authorization and policy eligibility checks',
+      'One-off and recurring premium scheduling',
+      'AES-256-GCM encryption with Vault-managed keys',
+      'HMAC-SHA-256 hashing for secure IBAN matching'
+    ],
+    links: [
+      {
+        label: 'Live Site',
+        icon: ExternalLink,
+        url: 'https://www.quarzo-life.com/'
+      },
+    ],
+  },
+  {
+    title: 'Pabau',
+    category: 'Web & SaaS',
+    summary: 'I cut a PostgreSQL chart query from 60 seconds to 3 seconds and built Excel and CSV exports for clinic reports.',
+    subtitle: 'Healthcare Platform (Team Contributor)',
+    description:
+      'From 2022 to 2025, I worked on Pabau, a healthcare practice-management platform for clinics. I optimized a PostgreSQL chart query over five million rows from 60 seconds to 3 seconds, built Excel and CSV report exports with Amazon S3 downloads, and maintained unit and Playwright end-to-end tests to prevent regressions.',
+    image: '/assets/project-pabau.jpg',
+    features: [
+      'PostgreSQL query optimization across five million rows',
+      'Chart query runtime reduced from 60 seconds to 3 seconds',
+      'Excel and CSV exports for clinic reports',
+      'Report downloads through Amazon S3',
+      'Unit and Playwright end-to-end testing'
+    ],
+    links: [
+      { label: 'pabau.com', icon: ExternalLink, url: 'https://pabau.com/' }
+    ],
+  },
+  {
+    title: 'Cockpit',
+    category: 'AI',
+    summary: 'At Ludotech, I built tools that spot topics in sales calls, summarize meetings, and let teams review transcripts.',
+    subtitle: 'AI Assistant (Team Contributor)',
+    description:
+      'At Ludotech, I contributed to Cockpit, an AI-powered CRM and meeting-intelligence product. I built GPT-powered Playbooks that detect user-defined meeting topics and generate summaries, developed meeting video-player and transcript features with Rust and HTML, and helped migrate the product from HTMX to React while adding real-time updates with ElectricSQL.',
+    image: '/assets/project-cockpit.png',
+    features: [
+      'GPT-powered Playbooks and meeting summaries',
+      'User-defined meeting-topic detection',
+      'Meeting video-player and transcript features',
+      'V2 migration from HTMX to React',
+      'Real-time updates with ElectricSQL'
+    ],
+    links: [
+      { label: 'getcockpit.io', icon: ExternalLink, url: 'https://getcockpit.io/' }
+    ],
+  },
+];
+
 export const experiences = [
   {
     company: 'Ludotech',
@@ -191,7 +245,7 @@ export const experiences = [
   {
     company: 'Pabau',
     role: 'Software Engineer',
-    period: '2023 – 2025',
+    period: '2022 – 2025',
     description: 'Built and maintained reporting, data, and quality-focused features for a healthcare practice-management platform.',
     highlights: [
       'Reduced a PostgreSQL chart query over five million rows from 60 seconds to 3 seconds',

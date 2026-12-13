@@ -38,7 +38,7 @@ export function Hero() {
           <p className="hero-role">Full-Stack Software Engineer</p>
           <p className="hero-description">I turn ideas into polished, reliable products. From the interface to the infrastructure — built with care, ready for the real world.</p>
           <div className="hero-buttons">
-            <a href="#projects" className="button button-primary">Explore my work <ArrowDownRight size={19} /></a>
+            <a href="#projects" className="button button-primary">View projects <ArrowDownRight size={19} /></a>
             <a href="/assets/antonio-pavic-cv.pdf" download="Antonio-Pavic-CV.pdf" className="button button-text">Download CV <Download size={17} /></a>
           </div>
           <div className="hero-location"><MapPin size={14} /><span>Based in North Macedonia</span><span className="location-divider" /><span>Building for everywhere.</span></div>
@@ -48,7 +48,7 @@ export function Hero() {
       <div className="hero-bottom">
         <span className="mono hero-stack-label">IDEAS INTO REALITY, WITH</span>
         <div className="hero-stack"><span>React</span><span>Next.js</span><span>TypeScript</span><span>Rust</span><span>Node.js</span><span>PostgreSQL</span></div>
-        <a href="#projects" className="scroll-link" aria-label="Scroll to selected work"><ArrowDown size={17} /></a>
+        <a href="#projects" className="scroll-link" aria-label="Scroll to projects"><ArrowDown size={17} /></a>
       </div>
     </section>
   );

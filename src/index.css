@@ -127,20 +127,19 @@ h1 { font-size: clamp(48px, 5.6vw, 81px); font-weight: 550; line-height: 1.09; l
 .scroll-link { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; }
 .scroll-link:hover { background: var(--lime); color: #20221f; }
 
-/* Work */
+/* Projects */
 .section-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 48px; }
 .section-heading .eyebrow { margin-bottom: 23px; }
 h2 { font-size: clamp(35px, 4vw, 54px); font-weight: 500; line-height: 1.13; letter-spacing: -.055em; }
 .section-heading-description { max-width: 300px; padding-bottom: 3px; }
 .section-heading-description p { font-size: 14px; color: var(--muted); line-height: 1.8; }
 .section-heading-description .text-link { margin-top: 14px; }
-.project-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 30px; }
-.project-filters { display: flex; flex-wrap: wrap; gap: 8px; }
-.filter { padding: 10px 17px; min-height: 42px; border: 1px solid var(--line); border-radius: 5px; font-size: 11px; font-weight: 600; transition: background .2s; }
-.filter:hover { background: var(--surface); }
-.filter.active { background: var(--ink); color: var(--page); border-color: var(--ink); }
-.filter span { font-family: monospace; margin-left: 12px; font-size: 9px; opacity: .65; }
-.project-count { color: var(--muted); font-size: 9px; letter-spacing: 1px; }
+.projects-section .section-heading { margin-bottom: 24px; }
+.project-tabs { display: flex; gap: 32px; margin-bottom: 32px; border-bottom: 1px solid var(--line); }
+.project-tab { min-height: 48px; margin-bottom: -1px; padding: 12px 4px; color: var(--muted); border-bottom: 3px solid transparent; font-size: 15px; font-weight: 650; transition: color .2s, border-color .2s; }
+.project-tab:hover, .project-tab[aria-selected="true"] { color: var(--ink); }
+.project-tab[aria-selected="true"] { border-color: var(--accent); }
+.project-panel:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 49px 28px; align-items: start; }
 .project-card { min-width: 0; animation: appear .35s ease both; }
 .project-image-link { position: relative; display: block; border-radius: 10px; overflow: hidden; background: var(--surface); }
@@ -257,17 +256,17 @@ h2 { font-size: clamp(35px, 4vw, 54px); font-weight: 500; line-height: 1.13; let
 .engineering-art { animation: appear .8s .08s ease both; }
 
 @media (min-width: 1024px) {
-  .project-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 20px; align-items: stretch; }
+  .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 24px; align-items: stretch; }
   .project-card { display: flex; flex-direction: column; }
   .project-image-link { flex-shrink: 0; }
   .project-category { top: 10px; left: 10px; font-size: 8px; padding: 6px 9px; }
   .project-image-arrow { right: 10px; bottom: 10px; width: 32px; height: 32px; }
   .project-title-row { margin-top: 18px; gap: 10px; }
-  .project-title-row h3 { font-size: 20px; letter-spacing: -.6px; }
-  .project-subtitle { min-height: 30px; line-height: 1.5; }
+  .project-title-row h3 { font-size: 22px; letter-spacing: -.6px; }
+  .project-subtitle { line-height: 1.5; }
   .project-summary { font-size: 13px; line-height: 1.75; max-width: 100%; margin-top: 9px; margin-bottom: 16px; }
   .project-details { margin-top: auto; }
-  .project-links { gap: 4px 14px; min-height: 68px; align-content: flex-start; }
+  .project-links { gap: 4px 14px; }
 }
 @media (min-width: 1500px) {
   .hero { padding-top: 96px; }
@@ -389,11 +388,9 @@ h2 { font-size: clamp(35px, 4vw, 54px); font-weight: 500; line-height: 1.13; let
   .eyebrow { font-size: 9px; letter-spacing: 1.3px; gap: 8px; }
   .section-heading-description { max-width: 330px; }
   .section-heading-description p { font-size: 13px; }
-  .project-toolbar { margin-bottom: 23px; }
-  .project-filters { gap: 6px; }
-  .filter { font-size: 10px; padding: 10px 12px; }
-  .filter span { margin-left: 6px; }
-  .project-count { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+  .projects-section .section-heading { margin-bottom: 16px; }
+  .project-tabs { gap: 24px; margin-bottom: 24px; }
+  .project-tab { font-size: 14px; }
   .project-grid { grid-template-columns: 1fr; gap: 35px; }
   .project-image-link { border-radius: 7px; }
   .project-category { top: 12px; left: 12px; font-size: 8px; padding: 6px 9px; }
@@ -454,7 +451,6 @@ h2 { font-size: clamp(35px, 4vw, 54px); font-weight: 500; line-height: 1.13; let
   .hero-location > span:last-child, .location-divider { display: none; }
   .hero-buttons { gap: 4px; }
   .hero-buttons .button { padding: 12px; gap: 9px; font-size: 10px; }
-  .filter { padding: 10px; font-size: 9px; }
   .skill-card { padding: 18px 12px; }
   .skill-card h3 { font-size: 15px; }
   .languages { gap: 13px; }
