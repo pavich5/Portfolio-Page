@@ -3,7 +3,7 @@
   font-style: normal;
   font-weight: 200 800;
   font-display: swap;
-  src: url('/fonts/manrope-variable.ttf') format('truetype');
+  src: url('/fonts/manrope-variable.woff2') format('woff2');
 }
 
 :root {
@@ -84,13 +84,13 @@ h1, h2, h3, p { margin: 0; }
 /* Introduction and custom engineering artwork */
 .hero { padding-top: 78px; }
 .hero-main { display: grid; grid-template-columns: 1.18fr 1fr; align-items: center; gap: 45px; padding-bottom: 66px; }
-.hero-intro { margin-bottom: 26px; font-size: 10px; letter-spacing: 1.5px; }
+.hero-intro { margin-bottom: 26px; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; }
 .small-line { display: inline-block; width: 25px; height: 1px; background: var(--ink); }
 h1 { font-size: clamp(48px, 5.6vw, 81px); font-weight: 550; line-height: 1.09; letter-spacing: -.065em; }
 .highlight-word { position: relative; isolation: isolate; }
 .highlight-word svg { position: absolute; bottom: -9px; left: 0; height: 18px; width: 100%; z-index: -1; overflow: visible; }
 .highlight-word path { fill: none; stroke: var(--lime); stroke-width: 11px; }
-.hero-role { font-size: 15px; font-weight: 650; margin-top: 31px; letter-spacing: -.2px; }
+.hero-tagline { font-size: 15px; font-weight: 650; margin-top: 31px; letter-spacing: -.2px; }
 .hero-description { font-size: 14px; color: var(--muted); max-width: 425px; line-height: 1.85; margin-top: 12px; }
 .hero-buttons { display: flex; gap: 12px; margin-top: 28px; }
 .hero-location { display: flex; align-items: center; gap: 7px; margin-top: 33px; font-size: 10px; color: var(--muted); }
@@ -140,6 +140,13 @@ h2 { font-size: clamp(35px, 4vw, 54px); font-weight: 500; line-height: 1.13; let
 .project-tab:hover, .project-tab[aria-selected="true"] { color: var(--ink); }
 .project-tab[aria-selected="true"] { border-color: var(--accent); }
 .project-panel:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+.project-panel[data-state="inactive"], .project-group-label { display: none; }
+@media (scripting: none) {
+  .project-tabs, .theme-toggle, .menu-toggle, .copy-button { display: none !important; }
+  .project-panel[data-state="inactive"] { display: block; }
+  .project-group-label { display: block; margin: 32px 0 20px; }
+  .header-contact { display: inline-flex !important; }
+}
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 49px 28px; align-items: start; }
 .project-card { min-width: 0; animation: appear .35s ease both; }
 .project-image-link { position: relative; display: block; border-radius: 10px; overflow: hidden; background: var(--surface); }
@@ -252,7 +259,6 @@ h2 { font-size: clamp(35px, 4vw, 54px); font-weight: 500; line-height: 1.13; let
 .back-top:hover { color: var(--accent); }
 
 @keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-.hero-copy { animation: appear .6s ease both; }
 .engineering-art { animation: appear .8s .08s ease both; }
 
 @media (min-width: 1024px) {
@@ -309,7 +315,7 @@ h2 { font-size: clamp(35px, 4vw, 54px); font-weight: 500; line-height: 1.13; let
   h1 { font-size: 5.7vw; }
   .hero-intro { font-size: 8px; letter-spacing: 1px; gap: 8px; }
   .small-line { width: 16px; }
-  .hero-role { font-size: 12px; }
+  .hero-tagline { font-size: 12px; }
   .hero-description { font-size: 12px; }
   .hero-buttons { flex-wrap: wrap; gap: 4px; }
   .hero-buttons .button { font-size: 11px; min-height: 44px; padding: 12px 15px; gap: 14px; }
@@ -360,7 +366,7 @@ h2 { font-size: clamp(35px, 4vw, 54px); font-weight: 500; line-height: 1.13; let
   .hero-intro { font-size: 9px; margin-bottom: 22px; }
   h1 { font-size: clamp(43px, 10.7vw, 63px); letter-spacing: -.065em; line-height: 1.1; }
   .highlight-word svg { height: 13px; bottom: -7px; }
-  .hero-role { font-size: 14px; margin-top: 26px; }
+  .hero-tagline { font-size: 14px; margin-top: 26px; }
   .hero-description { font-size: 14px; max-width: 390px; }
   .hero-buttons { gap: 10px; margin-top: 24px; flex-wrap: nowrap; }
   .hero-buttons .button { min-height: 48px; padding: 13px 17px; font-size: 11px; }

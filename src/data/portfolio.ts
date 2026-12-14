@@ -1,4 +1,4 @@
-import { ExternalLink, Github, Instagram, Smartphone, Code2, Server, Database, Wrench } from 'lucide-react';
+import { ExternalLink, Github, Instagram, Code2, Server, Database, Wrench } from 'lucide-react';
 
 export const personalProjects = [
   {
@@ -28,7 +28,7 @@ export const personalProjects = [
   {
     title: 'Smart Termin',
     category: 'Web & SaaS',
-    summary: 'Less admin. More appointments. A complete booking platform for beauty professionals.',
+    summary: 'Beauty professionals can manage appointments, look up clients and check booking trends from one dashboard.',
     subtitle: 'SaaS Booking Platform',
     description:
       'Smart Termin is a personal SaaS booking platform I built for beauty professionals. I focused on the React frontend and MySQL database, creating workflows for appointment scheduling, client management, portfolios, reviews, and business analytics.',
@@ -61,8 +61,8 @@ export const personalProjects = [
   {
     title: 'Moj Prevoz',
     category: 'Mobile',
-    summary: 'A North Macedonian ride-sharing app released on the App Store and Google Play, then removed for business reasons.',
-    subtitle: 'Mobile Application',
+    summary: 'Drivers in North Macedonia could post rides and share their location. Travelers could search for a seat and message the driver.',
+    subtitle: 'React Native Ride-Sharing App',
     description:
       'Moj Prevoz is a React Native ride-sharing app I built for drivers and travelers in North Macedonia. I focused on the frontend and database, including ride publishing and search, live messaging, and location sharing, and supported deployment of its C# backend on Azure. The app was released on the Apple App Store and Google Play before being taken down for business reasons.',
     image: '/assets/project-moj-prevoz.png',
@@ -74,16 +74,6 @@ export const personalProjects = [
       'Dark theme & intuitive UI'
     ],
     links: [
-      {
-        label: 'App Store',
-        icon: Smartphone,
-        url: 'https://apps.apple.com/mk/app/moj-prevoz/id6739589145'
-      },
-      {
-        label: 'Google Play',
-        icon: Smartphone,
-        url: 'https://play.google.com/store/apps/details?id=com.myapp.ridesharing&fbclid=PAZXh0bgNhZW0CMTEAAaa18tykzkcz52ww425FPbJe3pfEwkOz7C4uDckyyye3iSF51-xkTCKigZA_aem_dFY896izowfT-BTKbPqGIQ'
-      },
       {
         label: 'GitHub',
         icon: Github,

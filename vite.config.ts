@@ -1,10 +1,25 @@
 
-  import { defineConfig } from 'vite';
+  import { defineConfig, runnerImport } from 'vite';
   import react from '@vitejs/plugin-react-swc';
   import path from 'path';
 
   export default defineConfig({
-    plugins: [react()],
+    plugins: [
+      react(),
+      {
+        name: 'prerender-portfolio',
+        apply: 'build',
+        async transformIndexHtml(html) {
+          const marker = '<!--portfolio-->';
+          if (!html.includes(marker)) throw new Error('Missing portfolio placeholder in index.html');
+          const { module } = await runnerImport<typeof import('./src/entry-server')>(
+            './src/entry-server.tsx',
+            { esbuild: { jsx: 'automatic' } },
+          );
+          return html.replace(marker, () => module.render());
+        },
+      },
+    ],
     resolve: {
       extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
       alias: {

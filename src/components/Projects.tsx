@@ -21,8 +21,9 @@ export function Projects() {
             </Tabs.Trigger>
           ))}
         </Tabs.List>
-        {projectTabs.map(({ value, projects }) => (
-          <Tabs.Content className="project-panel" key={value} value={value}>
+        {projectTabs.map(({ value, label, projects }) => (
+          <Tabs.Content forceMount className="project-panel" key={value} value={value}>
+            <p className="project-group-label eyebrow">{label}</p>
             <div className="project-grid">
               {projects.map((project, index) => (
                 <ProjectCard key={project.title} project={project} number={index + 1} />
@@ -69,7 +70,7 @@ function ProjectCard({ project, number }: { project: Project; number: number }) 
       </details>
       <div className="project-links">
         {project.links.map((link) => (
-          <a href={link.url} key={link.url} target="_blank" rel="noopener noreferrer">
+          <a href={link.url} key={link.url} target="_blank" rel="noopener noreferrer" aria-label={`${link.label} for ${project.title}`}>
             <link.icon size={14} />{link.label}<ArrowUpRight size={13} />
           </a>
         ))}

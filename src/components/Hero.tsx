@@ -33,10 +33,13 @@ export function Hero() {
     <section id="home" className="hero container" aria-labelledby="hero-title">
       <div className="hero-main">
         <div className="hero-copy">
-          <p className="eyebrow hero-intro"><span className="small-line" /> HELLO, I’M ANTONIO PAVIC</p>
-          <h1 id="hero-title">Thoughtful code.<br />Meaningful<br /><span className="highlight-word">experiences<svg viewBox="0 0 600 22" preserveAspectRatio="none" aria-hidden="true"><path d="M3 16Q270 0 596 10" /></svg></span><span className="accent-period">.</span></h1>
-          <p className="hero-role">Full-Stack Software Engineer</p>
-          <p className="hero-description">I turn ideas into polished, reliable products. From the interface to the infrastructure — built with care, ready for the real world.</p>
+          <h1 id="hero-title">
+            <span className="eyebrow hero-intro"><span className="small-line" />Hello, I’m Antonio Pavic.</span>{' '}
+            Full-Stack <br />Software <br />
+            <span className="highlight-word">Engineer<svg viewBox="0 0 600 22" preserveAspectRatio="none" aria-hidden="true"><path d="M3 16Q270 0 596 10" /></svg></span><span className="accent-period">.</span>
+          </h1>
+          <p className="hero-tagline">Thoughtful code. Meaningful experiences.</p>
+          <p className="hero-description">I build web and mobile apps with React and React Native. At Ludotech, I work on insurance claims and payments for Quarzo Life.</p>
           <div className="hero-buttons">
             <a href="#projects" className="button button-primary">View projects <ArrowDownRight size={19} /></a>
             <a href="/assets/antonio-pavic-cv.pdf" download="Antonio-Pavic-CV.pdf" className="button button-text">Download CV <Download size={17} /></a>

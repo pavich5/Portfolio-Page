@@ -10,9 +10,9 @@ export function About() {
         </div>
         <div className="about-copy">
           <p className="eyebrow"><span className="section-number">04</span> BEYOND THE CODE</p>
-          <h2 id="about-title">An engineer.<br />Always a builder.</h2>
-          <p>I’m <strong>Antonio</strong>, a full-stack software engineer from <strong>North Macedonia</strong>. I enjoy building complete products: shaping the user experience, designing reliable APIs, connecting data, and bringing features all the way to production.</p>
-          <p>My work spans frontend, backend, mobile, and AI-driven functionality. I’m especially interested in <strong>Rust, system design, and automation</strong> — and the engineering decisions that make products easier to maintain as they grow.</p>
+          <h2 id="about-title">An engineer. <br />Always a builder.</h2>
+          <p>I’m <strong>Antonio Pavic</strong>, a full-stack software engineer from <strong>North Macedonia</strong>. I like working on the whole product, from the first screen a user sees to the database queries behind it.</p>
+          <p>I’m especially interested in <strong>Rust, system design and automation</strong>. On Cockpit, I used Rust to build features that help teams review meeting recordings and transcripts.</p>
           <div className="about-traits">{['Problem-solver', 'Fast learner', 'Communicative', 'Collaborative', 'Detail-oriented'].map((trait) => <span key={trait}>{trait}</span>)}</div>
           <div className="languages"><Globe2 size={18} /><span>Macedonian <small>Native</small></span><span>English <small>Fluent</small></span></div>
         </div>

@@ -6,8 +6,8 @@ export function Experience() {
   return (
     <section id="experience" className="experience-section section" aria-label="Work experience">
       <div className="container">
-        <SectionHeading number="02" label="THE JOURNEY" title={<>Good products.<br />Great teams.</>}>
-          <p>Product-focused engineering across healthcare, insurance, AI, and modern SaaS.</p>
+        <SectionHeading number="02" label="THE JOURNEY" title="Work experience">
+          <p>Since 2022, I’ve worked on clinic reporting at Pabau and built insurance and AI tools at Ludotech.</p>
           <a href="/assets/antonio-pavic-cv.pdf" download="Antonio-Pavic-CV.pdf" className="text-link">Get the full résumé <ArrowUpRight size={16} /></a>
         </SectionHeading>
         <div className="experience-list">

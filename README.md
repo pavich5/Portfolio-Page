@@ -15,7 +15,14 @@ Vite runs the local preview at `http://localhost:3000`.
 npm run build
 ```
 
-The production website is generated in `dist/` and can be hosted on any static hosting service.
+The production website is generated in `dist/` and can be hosted on any static hosting service. The Vite build renders the React app to HTML using `src/entry-server.tsx`. The browser hydrates this markup to enable the interactive controls.
+
+## Search and sharing
+
+- `index.html` contains the canonical URL, social preview and linked WebSite, ProfilePage and Person structured data. Keep the site name consistent with the visible name in the header and introduction.
+- `public/robots.txt` points to `public/sitemap.xml`. The portfolio has one canonical URL. Its section links are anchors on that page.
+- Keep `public/llms.txt` in sync with the public portfolio. When changing domains, update all four files together.
+- To check the production HTML, run `npm run build` and `npx vite preview`. Reload with JavaScript disabled and confirm both project groups, the CV and contact links remain available.
 
 ## Content and design
 
@@ -24,7 +31,7 @@ The production website is generated in `dist/` and can be hosted on any static h
 - `src/index.css` contains the design tokens, layouts, responsive styles, and reduced-motion support.
 - `public/assets/antonio-pavic-cv.pdf` is the downloadable résumé.
 - Project images have 720px and 1440px WebP variants, selected responsively. Original artwork is preserved.
-- The Manrope variable font is self-hosted in `public/fonts/`, with its SIL Open Font License.
+- The site preloads the WOFF2 version of Manrope. The source TTF and SIL Open Font License are in `public/fonts/`.
 
 The contact section opens the visitor’s email app or copies the email address. It does not require a backend or claim that a message has been sent.
 

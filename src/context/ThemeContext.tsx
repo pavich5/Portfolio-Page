@@ -4,9 +4,8 @@ type Theme = 'dark' | 'light';
 const ThemeContext = createContext<{ theme: Theme; toggleTheme: () => void } | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>(() =>
-    window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-  );
+  // Keep the first render identical to the static HTML. The head script sets the page colors before paint.
+  const [theme, setTheme] = useState<Theme | null>(null);
 
   useEffect(() => {
     const systemAppearance = window.matchMedia('(prefers-color-scheme: dark)');
@@ -18,13 +17,14 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
+    if (!theme) return;
     document.documentElement.dataset.theme = theme;
     document.documentElement.classList.toggle('dark', theme === 'dark');
     document.documentElement.style.colorScheme = theme;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#191b18' : '#f8f9f5');
   }, [theme]);
 
-  return <ThemeContext.Provider value={{ theme, toggleTheme: () => setTheme((previous) => previous === 'dark' ? 'light' : 'dark') }}>{children}</ThemeContext.Provider>;
+  return <ThemeContext.Provider value={{ theme: theme ?? 'light', toggleTheme: () => setTheme((previous) => previous === 'dark' ? 'light' : 'dark') }}>{children}</ThemeContext.Provider>;
 }
 
 export function useTheme() {

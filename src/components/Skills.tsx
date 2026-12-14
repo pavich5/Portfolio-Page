@@ -4,7 +4,7 @@ import { SectionHeading } from './SectionHeading';
 export function Skills() {
   return (
     <section id="skills" className="section skills-section container" aria-label="Skills and technologies">
-      <SectionHeading number="03" label="MY TOOLKIT" title={<>The right tools.<br />The whole picture.</>}><p>From the pixels you see to the systems you don’t. A toolkit built for the entire product.</p></SectionHeading>
+      <SectionHeading number="03" label="MY TOOLKIT" title="Technical skills"><p>I use React and TypeScript for interfaces, Rust and Node.js for APIs, and PostgreSQL for data storage.</p></SectionHeading>
       <div className="skills-grid">
         {skillCategories.map((category, index) => (
           <article className="skill-card" key={category.title}>
