@@ -4,8 +4,8 @@
 
 ## Portfolio
 
-- [Projects](https://antonio-pavic.vercel.app/#projects) includes CreateShorts, Smart Termin and Moj Prevoz, plus contributions to Quarzo Life, Pabau and Cockpit.
-- [Work experience](https://antonio-pavic.vercel.app/#experience) covers engineering roles at Ludotech and Pabau.
+- [Personal projects](https://antonio-pavic.vercel.app/#projects) include CreateShorts, Smart Termin, Moj Prevoz, Globetrotter and AP Motorworks.
+- [Work experience](https://antonio-pavic.vercel.app/#experience) covers contributions to Quarzo Life and Cockpit at Ludotech and clinic reporting at Pabau.
 - [Skills](https://antonio-pavic.vercel.app/#skills) include React, TypeScript, React Native, Rust, Node.js and PostgreSQL.
 - [Résumé (PDF)](https://antonio-pavic.vercel.app/assets/antonio-pavic-cv.pdf)
 - [Contact Antonio](https://antonio-pavic.vercel.app/#contact)

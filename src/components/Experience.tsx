@@ -1,24 +1,51 @@
-import { ArrowUpRight } from 'lucide-react';
-import { experiences } from '../data/portfolio';
-import { SectionHeading } from './SectionHeading';
+import { ArrowDown, ArrowUpRight, BriefcaseBusiness, GraduationCap } from 'lucide-react';
+import { education, experiences, resume, workProjects } from '../data/portfolio';
+import { ProjectDetails } from './Projects';
 
 export function Experience() {
   return (
-    <section id="experience" className="experience-section section" aria-label="Work experience">
-      <div className="container">
-        <SectionHeading number="02" label="THE JOURNEY" title="Work experience">
-          <p>Since 2022, I’ve worked on clinic reporting at Pabau and built insurance and AI tools at Ludotech.</p>
-          <a href="/assets/antonio-pavic-cv.pdf" download="Antonio-Pavic-CV.pdf" className="text-link">Get the full résumé <ArrowUpRight size={16} /></a>
-        </SectionHeading>
-        <div className="experience-list">
-          {experiences.map((experience, index) => (
-            <article className="experience-row" key={experience.company}>
-              <div className="experience-period"><span className={`timeline-dot ${index === 0 ? 'current' : ''}`} /><span className="mono">{experience.period}</span>{index === 0 && <span className="current-label">CURRENT</span>}</div>
-              <div className="experience-company"><h3>{experience.company}</h3><p>{experience.role}</p><div className="experience-technologies">{(index === 0 ? ['Rust', 'React', 'Next.js'] : ['Next.js', 'NestJS', 'PostgreSQL']).map((tech) => <span key={tech}>{tech}</span>)}</div></div>
-              <div className="experience-description"><p>{experience.description}</p><ul>{experience.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul></div>
-            </article>
-          ))}
-        </div>
+    <section id="experience" className="section container experience" aria-labelledby="work-title">
+      <div className="work-list">
+        <h2 id="work-title">Work projects</h2>
+        {workProjects.map(project => (
+          <article key={project.title}>
+            <h3>
+              <a href={project.links[0].url} title={project.links[0].label} target="_blank" rel="noopener noreferrer">
+                {project.title} <ArrowUpRight size={17} aria-hidden="true" />
+              </a>
+            </h3>
+            <p>{project.summary}</p>
+            <ProjectDetails project={project} />
+          </article>
+        ))}
+      </div>
+      <div className="background">
+        <section className="history" aria-labelledby="experience-title">
+          <h2 id="experience-title"><BriefcaseBusiness size={20} aria-hidden="true" />Experience</h2>
+          <ol>
+            {experiences.map(({ company, period, role, stack }) => (
+              <li key={company}>
+                <h3>{company}</h3>
+                <span>{period}</span>
+                <p>{role}</p>
+                <p>{stack}</p>
+              </li>
+            ))}
+          </ol>
+          <a href={resume} download="Antonio-Pavic-CV.pdf">Download CV <ArrowDown size={16} aria-hidden="true" /></a>
+        </section>
+        <section className="history" aria-labelledby="education-title">
+          <h2 id="education-title"><GraduationCap size={21} aria-hidden="true" />Education</h2>
+          <ol>
+            {education.map(({ course, school, period }) => (
+              <li key={school}>
+                <h3>{course}</h3>
+                <span>{period}</span>
+                <p>{school}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
       </div>
     </section>
   );

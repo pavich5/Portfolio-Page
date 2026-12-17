@@ -10,6 +10,12 @@ pnpm-debug.log*
 # Vite / build outputs
 *.local
 
+# Keep full-resolution camera files out of version control and the public site.
+/photo-originals/
+
+# Only the named source artwork and responsive exports belong in the site.
+/generated_images/
+
 # Env files
 .env
 .env.*.local

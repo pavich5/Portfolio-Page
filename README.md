@@ -1,6 +1,6 @@
 # Antonio Pavic — Portfolio
 
-A responsive React and TypeScript portfolio with a warm neutral palette, lime accents, light and dark themes, and a custom SVG hero illustration.
+A single scrolling React and TypeScript portfolio with light and dark themes, an introduction, a photo strip, professional and personal projects, skills and contact details.
 
 ## Development
 
@@ -27,7 +27,8 @@ The production website is generated in `dist/` and can be hosted on any static h
 ## Content and design
 
 - `src/data/portfolio.ts` contains the personal and work project lists, experience, and skills.
-- `src/components/Projects.tsx` displays one project list at a time. The Personal projects tab opens by default. Select Work to see team contributions.
+- `src/components/Experience.tsx` shows work projects beside employment and education. `src/components/Projects.tsx` lists personal projects and provides the shared inline disclosures. Both groups are readable without JavaScript.
+- `src/components/Hero.tsx` contains the introduction and photo gallery. The five gallery photos are in `public/photos/`. The local `photo-originals/` folder is excluded from Git and the production build.
 - `src/index.css` contains the design tokens, layouts, responsive styles, and reduced-motion support.
 - `public/assets/antonio-pavic-cv.pdf` is the downloadable résumé.
 - Project images have 720px and 1440px WebP variants, selected responsively. Original artwork is preserved.
@@ -39,4 +40,4 @@ The color theme follows the visitor’s system appearance and updates when that 
 
 ## Browser verification
 
-Check layouts from 320px to 1440px wide. Verify mobile navigation, Escape dismissal, project tabs and expanded details, system appearance changes, manual theme switching, email copying, and asset loading. With a project tab focused, use the left and right arrow keys to switch between lists.
+Check layouts from 320px to 1440px wide. Verify mobile navigation, Escape dismissal, section anchors and expanded details, system appearance changes, manual theme switching, email copying, and asset loading. Focus a project summary and press Enter or Space to open or close it.

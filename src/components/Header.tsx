@@ -1,29 +1,44 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
+import { ChevronDown, Moon, Sun } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 
 const navigation = [
-  { id: 'projects', label: 'Projects' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'skills', label: 'Toolkit' },
   { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'contact', label: 'Contact' },
 ];
 
 export function Header() {
   const { theme, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
+  const [activeSection, setActiveSection] = useState('about');
   const menuButton = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) setActiveSection(entry.target.id);
-      });
-    }, { rootMargin: '-15% 0px -60% 0px' });
-    document.querySelectorAll('main section[id]').forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    const sections = navigation.map(({ id }) => document.getElementById(id)!);
+    function updateSection() {
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      // On tall screens, multiple anchors can share the last scroll position.
+      if (atEnd) {
+        const target = sections.find(section => section.id === window.location.hash.slice(1));
+        setActiveSection(target && target.getBoundingClientRect().top >= 80 ? target.id : 'contact');
+        return;
+      }
+      const current = sections.filter(section => section.getBoundingClientRect().top <= 120).pop();
+      setActiveSection(current?.id ?? 'about');
+    }
+    updateSection();
+    window.addEventListener('scroll', updateSection, { passive: true });
+    window.addEventListener('resize', updateSection);
+    window.addEventListener('hashchange', updateSection);
+    return () => {
+      window.removeEventListener('scroll', updateSection);
+      window.removeEventListener('resize', updateSection);
+      window.removeEventListener('hashchange', updateSection);
+    };
   }, []);
 
   useEffect(() => {
@@ -34,17 +49,19 @@ export function Header() {
         menuButton.current?.focus();
       }
     };
-    const closeOutside = (event: PointerEvent) => {
+    const closeOutside = (event: Event) => {
       if (!header.current?.contains(event.target as Node)) setMenuOpen(false);
     };
-    const desktop = window.matchMedia('(min-width: 801px)');
+    const desktop = window.matchMedia('(min-width: 681px)');
     const closeOnDesktop = () => { if (desktop.matches) setMenuOpen(false); };
     document.addEventListener('keydown', closeOnEscape);
     document.addEventListener('pointerdown', closeOutside);
+    document.addEventListener('focusin', closeOutside);
     desktop.addEventListener('change', closeOnDesktop);
     return () => {
       document.removeEventListener('keydown', closeOnEscape);
       document.removeEventListener('pointerdown', closeOutside);
+      document.removeEventListener('focusin', closeOutside);
       desktop.removeEventListener('change', closeOnDesktop);
     };
   }, [menuOpen]);
@@ -52,31 +69,21 @@ export function Header() {
   return (
     <header className="site-header" ref={header}>
       <div className="container header-inner">
-        <a href="#home" className="wordmark" aria-label="Antonio Pavic, home" onClick={() => setMenuOpen(false)}>
-          Antonio<span className="wordmark-surname">&nbsp;Pavic</span>
-        </a>
-        <nav className="desktop-nav" aria-label="Main navigation">
-          {navigation.map((item) => (
-            <a key={item.id} href={`#${item.id}`} aria-current={activeSection === item.id ? 'location' : undefined}>{item.label}</a>
+        <button ref={menuButton} type="button" className="menu-toggle floating"
+          aria-expanded={menuOpen} aria-controls="navigation" onClick={() => setMenuOpen(!menuOpen)}>
+          Menu <ChevronDown size={16} aria-hidden="true" />
+        </button>
+        <nav id="navigation" className="floating" aria-label="Main navigation" data-open={menuOpen}>
+          {navigation.map(({ id, label }) => (
+            <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}
+              aria-current={activeSection === id ? 'location' : undefined}>{label}</a>
           ))}
         </nav>
-        <div className="header-actions">
-          <button className="icon-button theme-toggle" onClick={toggleTheme} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}>
-            {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
-          </button>
-          <a href="#contact" className="button button-small header-contact">Let’s talk <ArrowUpRight size={16} /></a>
-          <button ref={menuButton} className="icon-button menu-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(!menuOpen)}>
-            {menuOpen ? <X size={23} /> : <Menu size={23} />}
-          </button>
-        </div>
+        <button type="button" className="theme-toggle floating" onClick={() => { setMenuOpen(false); toggleTheme(); }}
+          aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}>
+          {theme === 'light' ? <Moon size={19} /> : <Sun size={20} />}
+        </button>
       </div>
-      <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation" hidden={!menuOpen}>
-        {[...navigation, { id: 'contact', label: 'Let’s talk' }].map((item, index) => (
-          <a key={item.id} href={`#${item.id}`} onClick={() => setMenuOpen(false)} aria-current={activeSection === item.id ? 'location' : undefined}>
-            <span className="mono">0{index + 1}</span>{item.label}<ArrowUpRight size={20} />
-          </a>
-        ))}
-      </nav>
     </header>
   );
 }

@@ -21,7 +21,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     document.documentElement.dataset.theme = theme;
     document.documentElement.classList.toggle('dark', theme === 'dark');
     document.documentElement.style.colorScheme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#191b18' : '#f8f9f5');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#18181b' : '#ffffff');
   }, [theme]);
 
   return <ThemeContext.Provider value={{ theme: theme ?? 'light', toggleTheme: () => setTheme((previous) => previous === 'dark' ? 'light' : 'dark') }}>{children}</ThemeContext.Provider>;

@@ -1,21 +1,21 @@
 import { skillCategories } from '../data/portfolio';
-import { SectionHeading } from './SectionHeading';
 
 export function Skills() {
   return (
-    <section id="skills" className="section skills-section container" aria-label="Skills and technologies">
-      <SectionHeading number="03" label="MY TOOLKIT" title="Technical skills"><p>I use React and TypeScript for interfaces, Rust and Node.js for APIs, and PostgreSQL for data storage.</p></SectionHeading>
-      <div className="skills-grid">
-        {skillCategories.map((category, index) => (
-          <article className="skill-card" key={category.title}>
-            <div className="skill-card-top"><category.icon size={25} strokeWidth={1.5} /><span className="mono">0{index + 1}</span></div>
-            <h3>{category.title === 'Other' ? 'Tools & delivery' : category.title}</h3>
-            <p>{['Interfaces that feel right.', 'Solid foundations that scale.', 'Data, thoughtfully structured.', 'From local to live.'][index]}</p>
-            <ul className="skill-tags">{category.skills.map((skill) => <li key={skill}>{skill}</li>)}</ul>
-          </article>
-        ))}
+    <section id="skills" className="section container skills" aria-labelledby="skills-title">
+      <div>
+        <h2 id="skills-title">Technical skills</h2>
+        <p>I like working across the stack, from the first screen someone sees to the database queries behind it.</p>
+        <p>These days I’m especially interested in Rust, system design, and automation.</p>
       </div>
-      <div className="stats-strip">{[{ value: '4+', label: 'Years of experience' }, { value: '5+', label: 'Projects completed' }, { value: '10+', label: 'Technologies' }, { value: '2', label: 'Companies' }].map((stat) => <div key={stat.label}><strong>{stat.value}</strong><span>{stat.label}</span></div>)}</div>
+      <dl>
+        {skillCategories.map(({ title, icon: Icon, skills }) => (
+          <div key={title}>
+            <dt><Icon size={18} aria-hidden="true" />{title}</dt>
+            <dd>{skills.join(', ')}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }
