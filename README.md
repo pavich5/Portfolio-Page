@@ -36,8 +36,10 @@ The production website is generated in `dist/` and can be hosted on any static h
 
 The contact section opens the visitor’s email app or copies the email address. It does not require a backend or claim that a message has been sent.
 
-The color theme follows the visitor’s system appearance and updates when that setting changes. The header toggle switches themes temporarily; reloading returns to the system setting.
+The portfolio opens in dark mode regardless of the device’s appearance. The header toggle switches themes until the page reloads.
 
 ## Browser verification
 
-Check layouts from 320px to 1440px wide. Verify mobile navigation, Escape dismissal, section anchors and expanded details, system appearance changes, manual theme switching, email copying, and asset loading. Focus a project summary and press Enter or Space to open or close it.
+Check layouts from 320px to 1440px wide. Verify mobile navigation, Escape dismissal, section anchors and expanded details, email copying, and asset loading. Focus a project summary and press Enter or Space to open or close it.
+
+With the device set to light mode, verify that the page opens dark. Switch to light mode using the header toggle, change the device appearance, and confirm the page stays light. Reload and confirm it opens dark again.

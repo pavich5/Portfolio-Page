@@ -1,10 +1,10 @@
 
   <!DOCTYPE html>
-  <html lang="en">
+  <html lang="en" class="dark" data-theme="dark" style="color-scheme: dark">
     <head>
       <meta charset="UTF-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <meta name="theme-color" content="#ffffff" />
+      <meta name="theme-color" content="#18181b" />
       <title>Antonio Pavic | Full-Stack Software Engineer</title>
       <meta name="description" content="Antonio Pavic is a full-stack developer in Skopje, North Macedonia. He builds insurance software with React and Rust at Ludotech. View his projects and CV." />
       <meta name="author" content="Antonio Pavic" />
@@ -65,15 +65,6 @@
             }
           ]
         }
-      </script>
-      <script>
-        try {
-          const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-          document.documentElement.dataset.theme = theme;
-          document.documentElement.classList.toggle('dark', theme === 'dark');
-          document.documentElement.style.colorScheme = theme;
-          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#18181b' : '#ffffff');
-        } catch {}
       </script>
     </head>
 
