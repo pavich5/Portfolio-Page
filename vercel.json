@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path((?!google[0-9a-f]+[.]html$).*)",
+      "has": [{ "type": "host", "value": "antonio-pavic.vercel.app" }],
+      "destination": "https://antoniopavic.dev/:path*",
+      "statusCode": 301
+    }
+  ]
+}
