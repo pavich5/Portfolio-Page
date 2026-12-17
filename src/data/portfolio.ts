@@ -1,10 +1,11 @@
-import { Code2, Database, Github, Linkedin, Server, Wrench } from 'lucide-react';
+import { Code2, Database, Github, Instagram, Linkedin, Server, Wrench } from 'lucide-react';
 
 export const email = 'antoniopavic.dev@gmail.com';
 export const resume = '/assets/antonio-pavic-cv.pdf';
 export const profiles = [
   { name: 'GitHub', url: 'https://github.com/pavich5', icon: Github },
   { name: 'LinkedIn', url: 'https://www.linkedin.com/in/antonio-pavic/', icon: Linkedin },
+  { name: 'Instagram', url: 'https://www.instagram.com/pavich5/', icon: Instagram },
 ];
 
 const source = (repo: string) => ({ label: 'GitHub', url: `https://github.com/pavich5/${repo}` });
