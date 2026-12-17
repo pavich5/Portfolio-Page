@@ -33,7 +33,7 @@
   --accent: #39d4c1;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 94px; }
+html { scroll-behavior: smooth; scroll-padding-top: 28px; }
 body {
   margin: 0;
   background: var(--outside);
@@ -87,9 +87,30 @@ svg { flex: none; }
 }
 .skip-link:focus { position: fixed; z-index: 10; top: 12px; left: 16px; background: var(--page); padding: 10px; }
 
-/* Floating section links stay clear of the page while scrolling. */
-.site-header { position: sticky; top: 0; z-index: 5; padding-top: 22px; pointer-events: none; }
-.header-inner { position: relative; display: flex; justify-content: center; align-items: center; }
+/* Header */
+.site-header { padding-top: 22px; }
+.header-inner {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.home-link {
+  position: absolute;
+  left: 0;
+  display: flex;
+  align-items: center;
+  min-width: 44px;
+  height: 44px;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -.07em;
+  line-height: 1;
+}
+.home-link span { color: var(--accent); transition: transform .18s ease; }
+.home-link:hover { color: var(--ink); }
+.home-link:hover span { transform: translateY(-3px); }
 .floating {
   border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
   border-radius: 100px;
@@ -307,9 +328,10 @@ details[open] summary svg, .menu-toggle[aria-expanded="true"] svg { transform: r
 }
 @media (max-width: 680px) {
   :root { --inset: clamp(20px, 6vw, 32px); --gap: 56px; }
-  html { scroll-padding-top: 82px; }
+  html { scroll-padding-top: 22px; }
   .site-header { padding-top: 16px; }
   .header-inner { justify-content: flex-end; gap: 12px; }
+  .home-link { font-size: 24px; }
   .theme-toggle { position: static; }
   .menu-toggle { display: flex; gap: 8px; padding-inline: 17px; }
   #navigation { display: none; }

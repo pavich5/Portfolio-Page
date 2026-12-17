@@ -69,6 +69,10 @@ export function Header() {
   return (
     <header className="site-header" ref={header}>
       <div className="container header-inner">
+        <a className="home-link" href="#home" aria-label="Antonio Pavic – back to top"
+          onClick={() => setMenuOpen(false)}>
+          ap<span>.</span>
+        </a>
         <button ref={menuButton} type="button" className="menu-toggle floating"
           aria-expanded={menuOpen} aria-controls="navigation" onClick={() => setMenuOpen(!menuOpen)}>
           Menu <ChevronDown size={16} aria-hidden="true" />
