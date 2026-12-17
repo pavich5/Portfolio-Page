@@ -7,8 +7,8 @@ export function Hero() {
       <div className="container intro">
         <h1 id="intro-title">Hi, I’m Antonio Pavic.<br />Full-stack <span>software engineer.</span></h1>
         <p>
-          I started coding in 2018 while I was still in high school. I landed my first software engineering job in 2022
-          and now have 4 years of experience building web and mobile apps.
+          I started coding in 2018 while I was still in high school. I’ve been building web and mobile apps
+          professionally since January 2023, when I joined Pabau.
           Today, I’m based in Skopje, North Macedonia,
           where I use React and Rust to build insurance software at <a href="#experience">Ludotech</a>.
         </p>

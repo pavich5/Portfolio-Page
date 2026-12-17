@@ -32,7 +32,7 @@ export const personalProjects = [
     description: 'I built the React interface and designed the MySQL database. Clients can browse portfolios and reviews before booking. Professionals can manage their calendar, search client records, and track booking trends from one dashboard.',
     image: 'smart-termin',
     links: [
-      site('https://beauty-term-c189-g4t6dpwlq-pavich5s-projects.vercel.app/'),
+      site('https://smart-termin.vercel.app/'),
       source('Smart-Termin'),
       { label: 'Instagram', url: 'https://www.instagram.com/smartermin/' },
     ],
@@ -82,8 +82,8 @@ export const workProjects = [
 ] satisfies Project[];
 
 export const experiences = [
-  { company: 'Ludotech', role: 'Software Engineer', period: '2025 – Present', stack: 'Rust, React, Next.js' },
-  { company: 'Pabau', role: 'Software Engineer', period: '2022 – 2025', stack: 'Next.js, NestJS, PostgreSQL' },
+  { company: 'Ludotech', role: 'Software Engineer', period: 'Jan 2025 – Present', stack: 'Rust, React, Next.js' },
+  { company: 'Pabau', role: 'Software Engineer', period: 'Jan 2023 – Jan 2025', stack: 'Next.js, NestJS, PostgreSQL' },
 ];
 
 export const education = [
