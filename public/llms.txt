@@ -1,14 +1,15 @@
 # Antonio Pavic
 
-> Antonio Pavic is a full-stack software engineer based in North Macedonia. He builds web and mobile apps and the APIs and databases behind them.
+> Antonio Pavic is a full-stack software engineer based in Skopje, North Macedonia. He builds insurance software with React and Rust at Ludotech. He previously worked on clinic reporting tools at Pabau.
 
 ## Portfolio
 
-- [Personal projects](https://antonio-pavic.vercel.app/#projects) include CreateShorts, Smart Termin, Moj Prevoz, Globetrotter and AP Motorworks.
-- [Work experience](https://antonio-pavic.vercel.app/#experience) covers contributions to Quarzo Life and Cockpit at Ludotech and clinic reporting at Pabau.
-- [Skills](https://antonio-pavic.vercel.app/#skills) include React, TypeScript, React Native, Rust, Node.js and PostgreSQL.
-- [Résumé (PDF)](https://antonio-pavic.vercel.app/assets/antonio-pavic-cv.pdf)
-- [Contact Antonio](https://antonio-pavic.vercel.app/#contact)
+- [Antonio Pavic’s portfolio](https://antoniopavic.dev/) introduces his work in web and mobile development.
+- [Personal projects](https://antoniopavic.dev/#projects) include CreateShorts, Smart Termin, Moj Prevoz, Globetrotter and AP Motorworks.
+- [Work experience](https://antoniopavic.dev/#experience) covers contributions to Quarzo Life and Cockpit at Ludotech and clinic reporting at Pabau.
+- [Skills](https://antoniopavic.dev/#skills) include React, TypeScript, React Native, Rust, Node.js and PostgreSQL.
+- [Résumé (PDF)](https://antoniopavic.dev/assets/antonio-pavic-cv.pdf)
+- [Contact Antonio](https://antoniopavic.dev/#contact)
 
 ## Profiles
 

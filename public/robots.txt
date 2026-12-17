@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://antonio-pavic.vercel.app/sitemap.xml
+Sitemap: https://antoniopavic.dev/sitemap.xml
