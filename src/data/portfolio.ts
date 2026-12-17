@@ -49,7 +49,7 @@ export const personalProjects = [
     summary: 'A travel site for comparing trips, exploring destinations, and booking holidays with Stripe.',
     description: 'I built the booking flow from seasonal trip collections through to email confirmation. Travelers can read travel stories, ask an AI assistant about a destination, sign in with Clerk, and pay through Stripe.',
     image: 'globetrotter',
-    links: [site('https://travel-agency-plum.vercel.app'), source('Travel-Agency')],
+    links: [site('https://globetroter.vercel.app/'), source('Travel-Agency')],
   },
   {
     title: 'AP Motorworks',
