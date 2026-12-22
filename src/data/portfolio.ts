@@ -83,7 +83,8 @@ export const workProjects = [
 
 export const experiences = [
   { company: 'Ludotech', role: 'Software Engineer', period: 'Jan 2025 – Present', stack: 'Rust, React, Next.js' },
-  { company: 'Pabau', role: 'Software Engineer', period: 'Jan 2023 – Jan 2025', stack: 'Next.js, NestJS, PostgreSQL' },
+  { company: 'Pabau', role: 'Software Engineer (full-time)', period: 'Mar 2023 – Jan 2025', stack: 'Next.js, NestJS, PostgreSQL' },
+  { company: 'Pabau', role: 'Software Engineering Intern', period: 'Jan 2023 – Mar 2023' },
 ];
 
 export const education = [
