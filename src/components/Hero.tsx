@@ -7,10 +7,9 @@ export function Hero() {
       <div className="container intro">
         <h1 id="intro-title">Hi, I’m Antonio Pavic.<br />Full-stack <span>software engineer.</span></h1>
         <p>
-          I started coding in 2018 while I was still in high school. I’ve been building web and mobile apps
-          professionally since January 2023, when I joined Pabau.
-          Today, I’m based in Skopje, North Macedonia,
-          where I use React and Rust to build insurance software at <a href="#experience">Ludotech</a>.
+          I started coding in 2018 while I was in high school and began my software engineering career at Pabau in January 2023.
+          Today, I’m based in Skopje, North Macedonia, where I work with React, TypeScript and Rust at{' '}
+          <a href="#experience">Ludotech</a>, building insurance software and AI-powered applications.
         </p>
         <div className="intro-links">
           {profiles.map(({ name, url, icon: Icon }) => (
