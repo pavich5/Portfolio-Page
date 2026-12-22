@@ -24,11 +24,11 @@ export function Experience() {
           <h2 id="experience-title"><BriefcaseBusiness size={20} aria-hidden="true" />Experience</h2>
           <ol>
             {experiences.map(({ company, period, role, stack }) => (
-              <li key={company}>
+              <li key={company + period}>
                 <h3>{company}</h3>
                 <span>{period}</span>
                 <p>{role}</p>
-                <p>{stack}</p>
+                {stack && <p>{stack}</p>}
               </li>
             ))}
           </ol>
